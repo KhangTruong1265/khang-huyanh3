@@ -1,0 +1,28 @@
+<h4 class="mb-3">Danh sách đơn hàng</h4>
+
+<table class="table table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>#</th>
+      <th>Khách hàng</th>
+      <th>SĐT</th>
+      <th>Tổng tiền</th>
+      <th>Trạng thái</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% orders.forEach((o, i) => { %>
+      <tr>
+        <td><%= i + 1 %></td>
+        <td><%= o.customer_name %></td>
+        <td><%= o.phone %></td>
+        <td class="text-danger fw-bold">
+          <%= o.final_price.toLocaleString() %> đ
+        </td>
+        <td>
+          <span class="badge bg-warning"><%= o.status %></span>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

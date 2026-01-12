@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý hệ thống</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Css Styles -->
+  <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+  <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+  <link rel="stylesheet" href="css/elegant-icons.css" type="text/css">
+  <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
+  <link rel="stylesheet" href="css/nice-select.css" type="text/css">
+  <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
+  <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
+  <link rel="stylesheet" href="css/style.css" type="text/css">
+  <style>
+    .admin-actions { margin-top: 10px; }
+    .card-box { border:1px solid #eee; padding:12px; background:#fff; border-radius:6px }
+    .list-table td, .list-table th { vertical-align: middle }
+    .small-form .form-control { margin-bottom:8px }
+    .left-nav { border-right:1px solid #eee; padding-right: 15px }
+    .section { display:none }
+    .section.active { display:block }
+    .muted { color:#777 }
+  </style>
+</head>
+
+<body>
+  <div id="preloder"><div class="loader"></div></div>
+
+  <header class="header">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-3">
+          <div class="header__logo">
+            <a href="./index.html"><img src="img/logo.png" alt=""></a>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6">
+          <nav class="header__menu mobile-menu">
+            <ul>
+              <li><a href="./index.html">Trang chủ</a></li>
+              <li><a href="./shop.html">Cửa hàng</a></li>
+              <li class="active"><a href="./quanly.html">Quản lý</a></li>
+              <li><a href="./contact.html">Liên hệ</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="breadcrumb-option">
+    <div class="container">
+      <div class="breadcrumb__text">
+        <h4>Quản lý hệ thống</h4>
+        <div class="breadcrumb__links">
+          <a href="./index.html">Trang chủ</a>
+          <span>Quản lý</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop spad">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 left-nav">
+          <div class="list-group">
+            <a href="#" class="list-group-item list-group-item-action nav-link active" data-section="products">Sản phẩm</a>
+            <a href="#" class="list-group-item list-group-item-action nav-link" data-section="variants">Biến thể</a>
+            <a href="#" class="list-group-item list-group-item-action nav-link" data-section="categories">Danh mục</a>
+            <a href="#" class="list-group-item list-group-item-action nav-link" data-section="brands">Thương hiệu</a>
+            <a href="#" class="list-group-item list-group-item-action nav-link" data-section="sizes">Kích thước</a>
+            <a href="#" class="list-group-item list-group-item-action nav-link" data-section="colors">Màu sắc</a>
+            <a href="#" class="list-group-item list-group-item-action nav-link" data-section="users">Người dùng</a>
+            <a href="#" class="list-group-item list-group-item-action nav-link" data-section="orders">Đơn hàng</a>
+            <a href="#" class="list-group-item list-group-item-action nav-link" data-section="reviews">Đánh giá</a>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div id="message"></div>
+
+          <!-- Products -->
+          <div id="products" class="section active">
+            <div class="card-box">
+              <div class="row">
+                <div class="col-md-6">
+                  <h5>Sản phẩm</h5>
+                  <p class="muted">Quản lý sản phẩm: thêm / sửa / xóa</p>
+                </div>
+                <div class="col-md-6 text-right">
+                  <button class="btn btn-sm btn-success" id="products-refresh">Tải lại</button>
+                </div>
+              </div>
+
+              <div class="row mt-3">
+                <div class="col-md-5">
+                  <form id="product-form" class="small-form">
+                    <input type="hidden" id="p-id">
+                    <input class="form-control" id="p-name" placeholder="Tên" required>
+                    <input class="form-control" id="p-price" placeholder="Giá" type="number" required>
+                    <input class="form-control" id="p-sale" placeholder="Giá sale" type="number">
+                    <textarea class="form-control" id="p-desc" placeholder="Mô tả" rows="3"></textarea>
+                    <input class="form-control" id="p-image" placeholder="Ảnh URL">
+                    <select class="form-control" id="p-category">
+                      <option value="">-- Chọn danh mục --</option>
+                    </select>
+                    <select class="form-control" id="p-brand">
+                      <option value="">-- Chọn thương hiệu --</option>
+                    </select>
+                    <div class="admin-actions">
+                      <button type="submit" class="btn btn-primary btn-block" id="p-save">Lưu</button>
+                      <button type="button" class="btn btn-secondary btn-block" id="p-reset">Reset</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="col-md-7">
+                  <input class="form-control mb-2" id="p-search" placeholder="Tìm kiếm...">
+                  <div id="products-list" style="max-height:480px; overflow:auto"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variants -->
+          <div id="variants" class="section">
+            <div class="card-box">
+              <h5>Biến thể (product variants)</h5>
+              <div class="row">
+                <div class="col-md-5">
+                  <form id="variant-form" class="small-form">
+                    <input type="hidden" id="v-id">
+                    <select id="v-product" class="form-control"></select>
+                    <select id="v-size" class="form-control"></select>
+                    <select id="v-color" class="form-control"></select>
+                    <input id="v-quantity" class="form-control" type="number" placeholder="Số lượng">
+                    <div class="admin-actions">
+                      <button class="btn btn-primary btn-block" id="v-save">Tạo biến thể</button>
+                      <button type="button" class="btn btn-secondary btn-block" id="v-reset">Reset</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="col-md-7">
+                  <div id="variants-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Categories -->
+          <div id="categories" class="section">
+            <div class="card-box">
+              <h5>Danh mục</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <form id="category-form" class="small-form">
+                    <input type="hidden" id="c-id">
+                    <input id="c-name" class="form-control" placeholder="Tên">
+                    <input id="c-slug" class="form-control" placeholder="Slug">
+                    <div class="admin-actions">
+                      <button class="btn btn-primary btn-block" id="c-save">Lưu</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="col-md-8">
+                  <div id="categories-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brands -->
+          <div id="brands" class="section">
+            <div class="card-box">
+              <h5>Thương hiệu</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <form id="brand-form" class="small-form">
+                    <input type="hidden" id="b-id">
+                    <input id="b-name" class="form-control" placeholder="Tên thương hiệu">
+                    <div class="admin-actions">
+                      <button class="btn btn-primary btn-block" id="b-save">Lưu</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="col-md-8">
+                  <div id="brands-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sizes -->
+          <div id="sizes" class="section">
+            <div class="card-box">
+              <h5>Kích thước</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <form id="size-form" class="small-form">
+                    <input id="s-name" class="form-control" placeholder="Tên size">
+                    <div class="admin-actions"><button class="btn btn-primary btn-block" id="s-save">Thêm</button></div>
+                  </form>
+                </div>
+                <div class="col-md-8">
+                  <div id="sizes-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colors -->
+          <div id="colors" class="section">
+            <div class="card-box">
+              <h5>Màu sắc</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <form id="color-form" class="small-form">
+                    <input id="co-name" class="form-control" placeholder="Tên màu">
+                    <input id="co-code" class="form-control" placeholder="Mã màu (hex)">
+                    <div class="admin-actions"><button class="btn btn-primary btn-block" id="co-save">Thêm</button></div>
+                  </form>
+                </div>
+                <div class="col-md-8">
+                  <div id="colors-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Users -->
+          <div id="users" class="section">
+            <div class="card-box">
+              <h5>Người dùng</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <form id="user-form" class="small-form">
+                    <input id="u-name" class="form-control" placeholder="Tên">
+                    <input id="u-email" class="form-control" placeholder="Email">
+                    <input id="u-pass" class="form-control" placeholder="Mật khẩu" type="password">
+                    <div class="admin-actions d-flex flex-column">
+                      <button class="btn btn-primary btn-block mb-2" id="u-save">Tạo user</button>
+                      <button type="button" class="btn btn-warning btn-block" id="u-save-admin">Tạo admin</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="col-md-8">
+                  <div id="users-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders -->
+          <div id="orders" class="section">
+            <div class="card-box">
+              <h5>Đơn hàng</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <select id="orders-user" class="form-control"></select>
+                  <div class="admin-actions"><button class="btn btn-primary btn-block" id="orders-load">Xem đơn hàng của người dùng</button></div>
+                </div>
+                <div class="col-md-8">
+                  <div id="orders-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews -->
+          <div id="reviews" class="section">
+            <div class="card-box">
+              <h5>Đánh giá</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <select id="reviews-product" class="form-control"></select>
+                  <div class="admin-actions"><button class="btn btn-primary btn-block" id="reviews-load">Xem đánh giá</button></div>
+                </div>
+                <div class="col-md-8">
+                  <div id="reviews-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container"><div class="row"><div class="col-lg-12 text-center"><p>© 2026 Quản lý hệ thống</p></div></div></div>
+  </footer>
+
+  <script src="js/jquery-3.3.1.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Helpers
+    function showMessage(text, type='success'){
+      $('#message').html(`<div class="alert alert-${type}">${text}</div>`);
+      setTimeout(()=>$('#message').html(''), 3500);
+    }
+
+    function api(url, opts={}){
+      return fetch(url, opts).then(async r=>{
+        if(!r.ok){ const t = await r.json().catch(()=>({})); throw t }
+        return r.json().catch(()=>null);
+      })
+    }
+
+    // Navigation
+    $('.nav-link').on('click', function(e){ e.preventDefault(); $('.nav-link').removeClass('active'); $(this).addClass('active'); const s = $(this).data('section'); $('.section').removeClass('active'); $('#'+s).addClass('active'); if(window['init_'+s]) window['init_'+s](); });
+
+    // ================== Products ==================
+    const productsApi = '/api/products';
+    async function init_products(){ loadProducts(); loadSelects(); }
+
+    async function loadProducts(){
+      try{
+        const list = await api(productsApi);
+        renderProductList(list);
+      }catch(err){ console.error(err); showMessage('Lỗi tải sản phẩm', 'danger') }
+    }
+
+    function renderProductList(list){
+      const box = $('#products-list').empty();
+      if(!list.length) return box.html('<div>Không có sản phẩm</div>');
+      list.forEach(p=>{
+        const el = $(`<div class="mb-2 p-2 border rounded">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <strong>${escape(p.name)}</strong> <div class="muted">ID:${p.id} • ${p.brand||''} • ${p.category||''}</div>
+            </div>
+            <div>
+              <button class="btn btn-sm btn-info p-edit" data-id="${p.id}">Sửa</button>
+              <button class="btn btn-sm btn-danger p-del" data-id="${p.id}">Xóa</button>
+              <button class="btn btn-sm btn-secondary p-variants" data-id="${p.id}">Biến thể</button>
+            </div>
+          </div>
+        </div>`);
+        box.append(el);
+      });
+    }
+
+    $('#products-refresh').on('click', loadProducts);
+    
+    // Search products
+    $('#p-search').on('keyup', async function(){
+      const keyword = $(this).val().toLowerCase();
+      const list = await api(productsApi);
+      const filtered = list.filter(p => p.name.toLowerCase().includes(keyword));
+      renderProductList(filtered);
+    });
+    
+    $('#p-reset').on('click', ()=>{ $('#p-id,#p-name,#p-price,#p-sale,#p-desc,#p-image,#p-category,#p-brand').val(''); $('#p-save').text('Lưu'); });
+
+    $('#product-form').on('submit', async function(e){ e.preventDefault(); const id=$('#p-id').val(); const name=$('#p-name').val(); const price=Number($('#p-price').val()); const sale_price=Number($('#p-sale').val())||0; const description=$('#p-desc').val(); const image=$('#p-image').val(); const category_id=$('#p-category').val()?Number($('#p-category').val()):null; const brand_id=$('#p-brand').val()?Number($('#p-brand').val()):null; if(!name||!price) return showMessage('Cần nhập tên và giá', 'danger'); const payload={ name, price, sale_price, description, image, category_id, brand_id };
+      try{
+        if(id){ await api(`${productsApi}/${id}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }); showMessage('Cập nhật thành công') }
+        else{ await api(productsApi, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }); showMessage('Tạo sản phẩm thành công') }
+        $('#p-reset').click(); loadProducts(); loadSelects();
+      }catch(err){ console.error(err); showMessage(err.message||'Lỗi tạo/cập nhật sản phẩm', 'danger') }
+    });
+
+    $('#products-list').on('click', '.p-edit', async function(){ const id=$(this).data('id'); try{ const p = await api(`${productsApi}/${id}`); $('#p-id').val(p.id); $('#p-name').val(p.name); $('#p-price').val(p.price); $('#p-sale').val(p.sale_price); $('#p-desc').val(p.description); $('#p-image').val(p.image); $('#p-category').val(p.category_id); $('#p-brand').val(p.brand_id); $('#p-save').text('Cập nhật'); window.location.hash='products'; }catch(err){showMessage('Không lấy được sản phẩm','danger')} });
+
+    $('#products-list').on('click', '.p-del', function(){ const id=$(this).data('id'); if(!confirm('Xóa sản phẩm?')) return; api(`${productsApi}/${id}`, { method:'DELETE' }).then(()=>{ showMessage('Đã xóa'); loadProducts(); loadSelects(); }).catch(()=>showMessage('Xóa lỗi','danger')) });
+
+    $('#products-list').on('click', '.p-variants', function(){ const id=$(this).data('id'); $('.nav-link[data-section="variants"]').click(); $('#v-product').val(id); loadVariants(id); });
+
+    // ================== Categories ==================
+    const catApi = '/api/categories';
+    async function init_categories(){ loadCategories(); }
+    async function loadCategories(){ try{ const list = await api(catApi); const box = $('#categories-list').empty(); if(!list.length) return box.html('<div>Không có danh mục</div>'); list.forEach(c=>{ box.append(`<div class="d-flex justify-content-between align-items-center mb-2"><div><strong>${escape(c.name)}</strong><div class="muted">ID:${c.id} • ${escape(c.slug||'')}</div></div><div><button class='btn btn-sm btn-info c-edit' data-id='${c.id}'>Sửa</button><button class='btn btn-sm btn-danger c-del' data-id='${c.id}'>Xóa</button></div></div>`); }); }catch(err){showMessage('Lỗi tải danh mục','danger')} }
+    $('#category-form').on('submit', async function(e){ e.preventDefault(); const id=$('#c-id').val(); const payload={ name:$('#c-name').val(), slug:$('#c-slug').val() }; try{ if(id) await api(`${catApi}/${id}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }); else await api(catApi, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }); showMessage('OK'); $('#c-id,#c-name,#c-slug').val(''); loadCategories(); loadSelects(); }catch(err){showMessage(err.message||'Lỗi','danger')} });
+    $('#categories-list').on('click', '.c-edit', async function(){ const id=$(this).data('id'); const c=await api(`${catApi}/${id}`); $('#c-id').val(c.id); $('#c-name').val(c.name); $('#c-slug').val(c.slug); });
+    $('#categories-list').on('click', '.c-del', function(){ const id=$(this).data('id'); if(!confirm('Xóa danh mục?')) return; api(`${catApi}/${id}`, { method:'DELETE' }).then(()=>{ showMessage('Đã xóa'); loadCategories(); loadSelects(); }).catch(()=>showMessage('Xóa thất bại','danger')) });
+
+    // ================== Brands ==================
+    const brandApi = '/api/brands';
+    async function init_brands(){ loadBrands(); }
+    async function loadBrands(){ try{ const list=await api(brandApi); const box=$('#brands-list').empty(); if(!list.length) return box.html('<div>Không có thương hiệu</div>'); list.forEach(b=>{ box.append(`<div class="d-flex justify-content-between align-items-center mb-2"><div><strong>${escape(b.name)}</strong><div class="muted">ID:${b.id}</div></div><div><button class='btn btn-sm btn-info b-edit' data-id='${b.id}'>Sửa</button><button class='btn btn-sm btn-danger b-del' data-id='${b.id}'>Xóa</button></div></div>`); }); }catch(err){showMessage('Lỗi tải thương hiệu','danger')} }
+    $('#brand-form').on('submit', async function(e){ e.preventDefault(); const id=$('#b-id').val(); const payload={ name:$('#b-name').val() }; try{ if(id) await api(`${brandApi}/${id}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }); else await api(brandApi, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }); showMessage('OK'); $('#b-id,#b-name').val(''); loadBrands(); loadSelects(); }catch(err){showMessage('Lỗi','danger')} });
+    $('#brands-list').on('click', '.b-edit', async function(){ const id=$(this).data('id'); const b = await api(`${brandApi}/${id}`); $('#b-id').val(b.id); $('#b-name').val(b.name); });
+    $('#brands-list').on('click', '.b-del', function(){ const id=$(this).data('id'); if(!confirm('Xóa thương hiệu?')) return; api(`${brandApi}/${id}`, { method:'DELETE' }).then(()=>{ showMessage('Đã xóa'); loadBrands(); loadSelects(); }).catch(()=>showMessage('Xóa thất bại','danger')) });
+
+    // ================== Sizes ==================
+    const sizeApi = '/api/sizes';
+    async function init_sizes(){ loadSizes(); }
+    async function loadSizes(){ try{ const list = await api(sizeApi); const box = $('#sizes-list').empty(); if(!list.length) return box.html('<div>Không có size</div>'); list.forEach(s=>{ box.append(`<div class='d-flex justify-content-between align-items-center mb-2'><div>${escape(s.name)} <div class='muted'>ID:${s.id}</div></div><div><button class='btn btn-sm btn-danger s-del' data-id='${s.id}'>Xóa</button></div></div>`); }); }catch(err){showMessage('Lỗi tải size','danger')} }
+    $('#s-save').on('click', async function(e){ e.preventDefault(); const name=$('#s-name').val(); if(!name) return; try{ await api(sizeApi, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name }) }); showMessage('Thêm size'); $('#s-name').val(''); loadSizes(); loadSelects(); }catch(err){showMessage('Lỗi','danger')} });
+    $('#sizes-list').on('click', '.s-del', function(){ const id=$(this).data('id'); if(!confirm('Xóa size?')) return; api(`${sizeApi}/${id}`, { method:'DELETE' }).then(()=>{ showMessage('Đã xóa'); loadSizes(); loadSelects(); }).catch(()=>showMessage('Lỗi','danger')) });
+
+    // ================== Colors ==================
+    const colorApi = '/api/colors';
+    async function init_colors(){ loadColors(); }
+    async function loadColors(){ try{ const list = await api(colorApi); const box = $('#colors-list').empty(); if(!list.length) return box.html('<div>Không có màu</div>'); list.forEach(c=>{ box.append(`<div class='d-flex justify-content-between align-items-center mb-2'><div>${escape(c.name)} <div class='muted'>ID:${c.id} • ${escape(c.code||'')}</div></div><div><button class='btn btn-sm btn-danger co-del' data-id='${c.id}'>Xóa</button></div></div>`); }); }catch(err){showMessage('Lỗi tải màu','danger')} }
+    $('#co-save').on('click', async function(e){ e.preventDefault(); const name=$('#co-name').val(), code=$('#co-code').val(); try{ await api(colorApi, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name, code }) }); showMessage('Thêm màu'); $('#co-name,#co-code').val(''); loadColors(); loadSelects(); }catch(err){showMessage('Lỗi','danger')} });
+    $('#colors-list').on('click', '.co-del', function(){ const id=$(this).data('id'); if(!confirm('Xóa màu?')) return; api(`${colorApi}/${id}`, { method:'DELETE' }).then(()=>{ showMessage('Đã xóa'); loadColors(); loadSelects(); }).catch(()=>showMessage('Lỗi','danger')) });
+
+    // ================== Variants ==================
+    const variantApi = '/api/variants';
+    async function init_variants(){ loadSelects(); }
+    async function loadVariants(productId){ try{ const pid = productId || Number($('#v-product').val()); if(!pid) return $('#variants-list').html('<div>Chọn sản phẩm</div>'); const list = await api(`${variantApi}/product/${pid}`); const box = $('#variants-list').empty(); if(!list.length) return box.html('<div>Không có biến thể</div>'); list.forEach(v=>{ box.append(`<div class='d-flex justify-content-between align-items-center mb-2'><div>ID:${v.id} • ${escape(v.size_name)} • ${escape(v.color_name)} <div class='muted'>Số lượng: <span class='v-qty-${v.id}'>${v.quantity}</span></div></div><div><button class='btn btn-sm btn-secondary v-edit' data-id='${v.id}' data-q='${v.quantity}'>Sửa số lượng</button><button class='btn btn-sm btn-danger v-del' data-id='${v.id}'>Xóa</button></div></div>`); }); }catch(err){console.error(err); showMessage('Lỗi tải biến thể','danger')} }
+    $('#v-save').on('click', async function(e){ e.preventDefault(); const pid=Number($('#v-product').val()), size=Number($('#v-size').val()), color=Number($('#v-color').val()), q=Number($('#v-quantity').val())||0; if(!pid||!size||!color) return showMessage('Thiếu trường', 'danger'); try{ await api(variantApi, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ product_id:pid, size_id:size, color_id:color, quantity:q }) }); showMessage('Tạo biến thể'); $('#v-reset').click(); loadVariants(pid); }catch(err){showMessage('Lỗi tạo biến thể','danger')} });
+    $('#variants-list').on('click', '.v-del', function(){ const id=$(this).data('id'); if(!confirm('Xóa biến thể?')) return; api(`${variantApi}/${id}`, { method:'DELETE' }).then(()=>{ showMessage('Đã xóa'); loadVariants($('#v-product').val()); loadSelects(); }).catch(()=>showMessage('Lỗi','danger')) });
+    $('#variants-list').on('click', '.v-edit', function(){ const id=$(this).data('id'); const cur = Number($(this).data('q')); const newQ = prompt('Nhập số lượng mới', cur); if(newQ===null) return; const q = Number(newQ); if(isNaN(q)) return showMessage('Số không hợp lệ','danger'); api(`${variantApi}/${id}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ quantity:q }) }).then(()=>{ showMessage('Đã cập nhật'); loadVariants($('#v-product').val()); }).catch(()=>showMessage('Lỗi','danger')) });
+    $('#v-reset').on('click', ()=>{ $('#v-id,#v-quantity').val('') });
+
+    // ================== Users ==================
+    const userApi = '/api/users';
+    async function init_users(){ loadUsers(); }
+    async function loadUsers(){ try{ const list = await api(userApi); const box = $('#users-list').empty(); if(!list.length) return box.html('<div>Không có user</div>'); list.forEach(u=>{ box.append(`<div class='mb-2'>${escape(u.name)} • ${escape(u.email)} • ${escape(u.role||'')}</div>`); }); $('#orders-user').empty().append('<option value="">--Chọn user--</option>'); list.forEach(u=>$('#orders-user').append(`<option value='${u.id}'>${escape(u.name)} (${escape(u.email)})</option>`)); }catch(err){showMessage('Lỗi tải user','danger')} }
+    $('#u-save').on('click', async function(e){ e.preventDefault(); const name=$('#u-name').val(), email=$('#u-email').val(), pass=$('#u-pass').val(); if(!name||!email||!pass) return showMessage('Thiếu trường','danger'); try{ await api(`${userApi}/register`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name, email, password: pass }) }); showMessage('Tạo user'); $('#u-name,#u-email,#u-pass').val(''); loadUsers(); }catch(err){ showMessage(err.message||'Lỗi','danger') } });
+
+    // create admin directly
+    $('#u-save-admin').on('click', async function(e){ e.preventDefault(); const name=$('#u-name').val(), email=$('#u-email').val(), pass=$('#u-pass').val(); if(!name||!email||!pass) return showMessage('Thiếu trường','danger'); try{ await api(`${userApi}/register`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name, email, password: pass, role: 'admin' }) }); showMessage('Tạo admin thành công'); $('#u-name,#u-email,#u-pass').val(''); loadUsers(); }catch(err){ console.error(err); showMessage(err.message||'Lỗi','danger') } });
+
+    // ================== Orders ==================
+    async function init_orders(){ loadUsers(); $('#orders-load').on('click', async function(){ const uid = $('#orders-user').val(); if(!uid) return showMessage('Chọn user','danger'); try{ const list = await api(`/api/orders/user/${uid}`); const box = $('#orders-list').empty(); if(!list.length) return box.html('<div>Không có đơn hàng</div>'); list.forEach(o=>{ box.append(`<div class='border p-2 mb-2'><div><strong>Order #${o.id}</strong> • Tổng: ${o.total} • Trạng thái: ${escape(o.status||'')}</div><div class='mt-1'><button class='btn btn-sm btn-primary o-status' data-id='${o.id}'>Cập nhật trạng thái</button></div></div>`); }); }catch(err){ showMessage('Lỗi tải đơn hàng','danger') } }); $('#orders-list').on('click', '.o-status', function(){ const id=$(this).data('id'); const s = prompt('Nhập trạng thái mới (ví dụ: pending, shipped, done)'); if(s===null) return; api(`/api/orders/${id}/status`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ status: s }) }).then(()=>{ showMessage('Đã cập nhật'); $('#orders-load').click(); }).catch(()=>showMessage('Lỗi','danger')) }); }
+
+    // ================== Reviews ==================
+    async function init_reviews(){ loadSelects(); }
+    async function loadReviews(productId){ const pid = productId || $('#reviews-product').val(); if(!pid) return showMessage('Chọn sản phẩm','danger'); try{ const list = await api(`/api/reviews/${pid}`); const box = $('#reviews-list').empty(); if(!list.length) return box.html('<div>Không có đánh giá</div>'); list.forEach(r=>{ box.append(`<div class='border p-2 mb-2'><div><strong>${escape(r.user)}</strong> • Rating: ${r.rating}</div><div>${escape(r.comment)}</div><div class='mt-1'><button class='btn btn-sm btn-danger r-del' data-id='${r.id}'>Xóa</button></div></div>`); }); }catch(err){ showMessage('Lỗi tải đánh giá','danger') } }
+    $('#reviews-load').on('click', function(){ loadReviews(); });
+    $('#reviews-list').on('click', '.r-del', function(){ const id=$(this).data('id'); if(!confirm('Xóa đánh giá?')) return; api(`/api/reviews/${id}`, { method:'DELETE' }).then(()=>{ showMessage('Đã xóa'); $('#reviews-load').click(); }).catch(()=>showMessage('Lỗi','danger')) });
+
+    // ================== Utility: load selects ==================
+    async function loadSelects(){ try{
+        const [products, categories, brands, sizes, colors] = await Promise.all([
+          api('/api/products'), api('/api/categories'), api('/api/brands'), api('/api/sizes'), api('/api/colors')
+        ]);
+        // Load categories for product form
+        $('#p-category').empty().append('<option value="">-- Chọn danh mục --</option>'); 
+        if(categories && categories.length) {
+          categories.forEach(c=>$('#p-category').append(`<option value='${c.id}'>${escape(c.name)}</option>`));
+        }
+        // Load brands for product form
+        $('#p-brand').empty().append('<option value="">-- Chọn thương hiệu --</option>'); 
+        if(brands && brands.length) {
+          brands.forEach(b=>$('#p-brand').append(`<option value='${b.id}'>${escape(b.name)}</option>`));
+        }
+        // Load products for variant form
+        $('#v-product').empty().append('<option value="">--Chọn sản phẩm--</option>'); 
+        if(products && products.length) {
+          products.forEach(p=>$('#v-product').append(`<option value='${p.id}'>${escape(p.name)}</option>`));
+        }
+        // Load products for review form
+        $('#reviews-product').empty().append('<option value="">--Chọn sản phẩm--</option>'); 
+        if(products && products.length) {
+          products.forEach(p=>$('#reviews-product').append(`<option value='${p.id}'>${escape(p.name)}</option>`));
+        }
+        // Load sizes
+        $('#v-size').empty().append('<option value="">--Chọn size--</option>'); 
+        if(sizes && sizes.length) {
+          sizes.forEach(s=>$('#v-size').append(`<option value='${s.id}'>${escape(s.name)}</option>`));
+        }
+        // Load colors
+        $('#v-color').empty().append('<option value="">--Chọn màu--</option>'); 
+        if(colors && colors.length) {
+          colors.forEach(c=>$('#v-color').append(`<option value='${c.id}'>${escape(c.name)}</option>`));
+        }
+      }catch(err){ console.warn('loadSelects fail', err) }
+    }
+
+    function escape(s){ return $('<div>').text(s||'').html(); }
+
+    // Initialize first view
+    $(function(){ init_products(); init_categories(); init_brands(); init_sizes(); init_colors(); init_variants(); init_users(); init_orders(); init_reviews(); });
+  </script>
+</body>
+
+</html>
